@@ -31,6 +31,12 @@ h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500}
 .password-area{max-width:355px;margin:0 auto}
 .hint{font-size:12px;color:#cdb5c2;margin-bottom:10px}.hint strong{color:#f2c0d0;font-weight:600}
 .input-wrap{position:relative}
+.hidden{display:none!important}
+.choice-buttons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:24px auto 0}
+.choice-buttons button{min-width:120px;padding:15px 25px;border:0;border-radius:999px;font:800 12px 'DM Sans',sans-serif;letter-spacing:1px;cursor:pointer}
+.choice-yes{background:linear-gradient(135deg,#43d879,#18ad61);color:white}
+.choice-no{background:linear-gradient(135deg,#ed4164,#c20e49);color:white}
+.tiny-note{font-size:11px;color:#cdb5c2;margin-top:17px}
 input{width:100%;height:53px;border:1px solid #a9788d80;border-radius:14px;background:#160e19;color:white;text-align:center;font:500 14px 'DM Sans',sans-serif;letter-spacing:1px;outline:none;padding:0 48px 0 16px;transition:.25s}
 input::placeholder{color:#9c8290;letter-spacing:.2px}
 input:focus{border-color:var(--rose);box-shadow:0 0 0 4px #f3a3bd14}
@@ -62,7 +68,19 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 4px #f3a3bd14}
 <body>
 <main>
 <div class="topline">A little New Year surprise</div>
-<section class="shell"><div class="panel">
+<section class="panel" id="welcome-panel" style="margin:35px auto 20px;max-width:520px">
+<div class="eyebrow">Before 2027 begins…</div>
+<h1 class="hero-title" style="font-size:clamp(30px,8vw,44px)">A little question…</h1>
+<p class="intro">I made something special for you to start 2027. Would you like to see? 💌</p>
+<div class="choice-buttons"><button class="choice-yes" id="yesBtn">YES ❤️</button><button class="choice-no" id="noBtn">NO 🙈</button></div>
+<div class="tiny-note">P.S. There is only one correct answer. 😂</div>
+</section>
+<section class="panel hidden" id="nope-panel" style="margin:20px auto;max-width:520px">
+<div class="eyebrow">Oh nooo 😭</div><h1 class="hero-title" style="font-size:clamp(30px,8vw,44px)">Why did you click no?!</h1>
+<div class="ornament">🐱 &nbsp; 🥺 &nbsp; 🐶</div><p class="intro">You have to see this surprise! Give me another chance. 😂</p>
+<button class="primary" id="retryBtn" type="button">TRY AGAIN 💗</button>
+</section>
+<section class="shell hidden" id="chloe-shell"><div class="panel">
 <div class="eyebrow">Made with a little extra love</div>
 <div class="ornament">✧ &nbsp; ♡ &nbsp; ✧</div>
 <h1 class="hero-title">For <em>Chloe.</em></h1>
@@ -95,6 +113,10 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 4px #f3a3bd14}
 </div></section>
 </main>
 <script>
+const welcomePanel=document.getElementById('welcome-panel'),nopePanel=document.getElementById('nope-panel'),shell=document.getElementById('chloe-shell');
+document.getElementById('yesBtn').addEventListener('click',()=>{welcomePanel.classList.add('hidden');shell.classList.remove('hidden');});
+document.getElementById('noBtn').addEventListener('click',()=>{welcomePanel.classList.add('hidden');nopePanel.classList.remove('hidden');});
+document.getElementById('retryBtn').addEventListener('click',()=>{nopePanel.classList.add('hidden');welcomePanel.classList.remove('hidden');});
 const input=document.getElementById('password'),error=document.getElementById('error'),letter=document.getElementById('letter'),unlockButton=document.getElementById('unlock'),toggle=document.getElementById('toggle');
 function unlock(){if(input.value.trim().toLowerCase()==='porche'){letter.style.display='block';error.textContent='';input.disabled=true;toggle.style.display='none';unlockButton.style.display='none';document.querySelector('.divider').style.display='none';letter.scrollIntoView({behavior:'smooth',block:'start'});celebrate();}else{error.textContent='Hmm… not quite. Think of the car you love. 😉';input.select();}}
 function celebrate(){for(let i=0;i<18;i++){const s=document.createElement('span');s.className='float';s.textContent=['♡','✧','✦'][i%3];s.style.left=(Math.random()*100)+'vw';s.style.animationDuration=(5+Math.random()*6)+'s';s.style.animationDelay=(Math.random()*2)+'s';s.style.fontSize=(12+Math.random()*19)+'px';document.body.appendChild(s);}}
