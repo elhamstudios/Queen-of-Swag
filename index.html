@@ -1,1 +1,24 @@
-.....
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#120d1d">
+<title>For Chloe ✨</title>
+<style>
+:root{--bg:#120d1d;--pink:#ff83b8;--cream:#fff4f8;--muted:#cbb9ca}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:radial-gradient(circle at 20% 10%,#49213e 0,transparent 32%),radial-gradient(circle at 90% 85%,#35204c 0,transparent 34%),var(--bg);display:grid;place-items:center;padding:22px;overflow-x:hidden}main{width:min(100%,520px);text-align:center}.card{background:linear-gradient(145deg,rgba(49,29,57,.96),rgba(25,17,35,.97));border:1px solid #ff83b84d;border-radius:26px;padding:clamp(24px,6vw,42px);box-shadow:0 22px 70px #0008}.kicker{font:600 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--pink)}h1{font-size:clamp(35px,9vw,54px);line-height:1.05;margin:15px 0;color:#fff}p{line-height:1.7;color:#eadce7;font-size:16px}.heart{font-size:30px;margin:10px}.hint{font:13px Arial,sans-serif;color:var(--muted);margin:14px 0 7px}input{width:100%;padding:15px 16px;border-radius:13px;border:1px solid #77506d;background:#160f20;color:white;font-size:16px;outline:none;text-align:center}input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff83b822}button{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#ff83b8,#d94d91);color:#2a1020;font-weight:700;font-size:15px;cursor:pointer;margin-top:15px;box-shadow:0 8px 24px #e95d9b33}.error{min-height:20px;color:#ff9cbd;font:13px Arial,sans-serif;margin-top:12px}.letter{text-align:left;display:none;margin-top:22px}.letter p{font-size:16px}.sign{text-align:right;color:var(--pink);font-style:italic;margin-top:22px}.footer{font:11px Arial,sans-serif;color:#a994a8;margin-top:22px;letter-spacing:.5px}.spark{position:fixed;pointer-events:none;color:#ff9bc7;animation:rise 5s linear infinite;opacity:.65}@keyframes rise{from{transform:translateY(110vh) rotate(0);opacity:0}15%{opacity:.7}to{transform:translateY(-15vh) rotate(320deg);opacity:0}}
+</style></head><body><main><section class="card"><div class="kicker">A little something for you</div><div class="heart">♡</div><h1>Hey, Chloe.</h1><p>Four years of friendship deserves a little New Year surprise. But first, a tiny question only you should know.</p><div class="hint">Hint: Your fave car 🚗</div><input id="password" type="password" placeholder="Enter the password" autocomplete="off" aria-label="Password"><button id="unlock">Unlock your message ✨</button><div class="error" id="error" aria-live="polite"></div>
+<article class="letter" id="letter"><div class="kicker">To the Queen of Swag</div><h1>Happy New Year, Chloe! ❤️</h1>
+<p>Four years of friendship. And honestly, what a journey it's been!</p>
+<p>We've gone from being friends to being practically an entire family. At some point you were my wife, my grandmother, my sister, my mum... I don't even know what your official position is anymore. 😂❤️</p>
+<p>But jokes aside, I'm genuinely grateful for these four years. We've shared memories, laughs, conversations and moments that I'll always appreciate.</p>
+<p>You've been more than just someone I've known for four years. You've become someone whose presence I value, someone who can make an ordinary day memorable, and someone I'm genuinely glad life introduced me to.</p>
+<p>As we enter 2027, I wish you happiness, success, good health, answered prayers and everything beautiful that life has to offer.</p>
+<p>I hope this year brings you closer to your dreams, gives you countless reasons to smile and reminds you how much you are appreciated.</p>
+<p>And Chloe, no matter how many titles we give each other, there's one thing that won't change: I'm grateful to have you in my life.</p>
+<p>Four years down, hopefully many more memories to come.</p>
+<p><strong>Happy New Year, my favourite family member with absolutely no official family position. 😂❤️</strong></p><div class="sign">— Wayne</div></article><div class="footer">Thoughtfully built by The Gwenzies ❤️</div></section></main>
+<script>
+const input=document.getElementById('password'),error=document.getElementById('error'),letter=document.getElementById('letter'),button=document.getElementById('unlock');
+function unlock(){if(input.value.trim().toLowerCase()==='porche'){letter.style.display='block';error.textContent='';input.disabled=true;button.style.display='none';letter.scrollIntoView({behavior:'smooth',block:'start'});}else{error.textContent='Not quite! Think about your favourite car. 😉';input.select();}}
+button.addEventListener('click',unlock);input.addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+for(let i=0;i<13;i++){const s=document.createElement('span');s.className='spark';s.textContent=['♡','✦','✧'][i%3];s.style.left=(Math.random()*100)+'vw';s.style.animationDelay=(Math.random()*5)+'s';s.style.fontSize=(12+Math.random()*15)+'px';document.body.appendChild(s);}
+</script></body></html>
